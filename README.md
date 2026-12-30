@@ -6,7 +6,8 @@ source mode.
 In Live Preview and reading view, Obsidian labels each task with the character
 in its brackets, so CSS can tell `- [x]` from `- [-]` or `- [>]`. Source mode
 has no such label. This plugin adds the same one there: `data-task="-"` on the
-line. It only changes what is displayed, never the note.
+line. The space after the brackets gets the class `task-label-gap`, so that a
+strikethrough can skip it. Only the display changes, never the note.
 
 It has no styles of its own. For example:
 

@@ -3,9 +3,12 @@ const { syntaxTree } = require("@codemirror/language");
 const { RangeSetBuilder } = require("@codemirror/state");
 const { Decoration, ViewPlugin } = require("@codemirror/view");
 
+const gap = Decoration.mark({ class: "task-label-gap" });
+
 /**
  * Puts data-task="<character>" on every visible task line, the attribute
- * Obsidian itself sets in Live Preview.
+ * Obsidian itself sets in Live Preview, and task-label-gap on the space after
+ * the brackets, which is otherwise part of the text.
  * @param {import("@codemirror/view").EditorView} view
  * @returns {import("@codemirror/view").DecorationSet}
  */
@@ -33,6 +36,7 @@ function labelTasks(view) {
           line.from,
           Decoration.line({ attributes: { "data-task": status } }),
         );
+        if (node.to < line.to) builder.add(node.to, node.to + 1, gap);
       },
     });
   }
