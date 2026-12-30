@@ -1,0 +1,9 @@
+{
+  "id": "task-labels",
+  "name": "Task Labels",
+  "version": "1.0.0",
+  "minAppVersion": "1.5.0",
+  "description": "Labels task lines with their status in source mode, so themes can style them as they do in Live Preview.",
+  "author": "gigacrat",
+  "isDesktopOnly": false
+}
